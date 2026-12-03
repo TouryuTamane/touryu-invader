@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#070810">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="INVADERS">
+  <title>SPACE INVADERS ARCADE</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="arcade-cabinet">
+    <header class="hud">
+      <div class="hud-item">
+        <span class="hud-label">SCORE</span>
+        <span id="score" class="hud-value">00000</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">HI-SCORE</span>
+        <span id="hi-score" class="hud-value">00000</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">WAVE</span>
+        <span id="wave" class="hud-value">01</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">LIVES</span>
+        <div id="lives" class="lives-container"></div>
+      </div>
+    </header>
+
+    <div class="screen-wrapper">
+      <canvas id="gameCanvas" width="800" height="600"></canvas>
+      <div class="crt-overlay"></div>
+
+      <!-- Start / Game Over Overlay -->
+      <div id="overlay" class="overlay">
+        <h1 id="overlay-title" class="neon-title">SPACE INVADERS</h1>
+        <p id="overlay-subtitle" class="subtitle">DEFEND THE EARTH FROM ALIEN INVASION</p>
+
+        <div class="score-table">
+          <div class="score-row"><span class="alien-icon ufo-color">🛸</span> <span>= ? MYSTERY</span></div>
+          <div class="score-row"><span class="alien-icon top-color">👾</span> <span>= 30 PTS</span></div>
+          <div class="score-row"><span class="alien-icon mid-color">👽</span> <span>= 20 PTS</span></div>
+          <div class="score-row"><span class="alien-icon bot-color">🐙</span> <span>= 10 PTS</span></div>
+        </div>
+
+        <button id="start-btn" class="arcade-btn">INSERT COIN / PRESS ENTER</button>
+
+        <div class="controls-hint">
+          <p><span>← / →</span> または <span>A / D</span> : 移動</p>
+          <p><span>SPACE</span> : ショット &nbsp;|&nbsp; <span>P</span> : ポーズ &nbsp;|&nbsp; <span>M</span> : 音ON/OFF</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile / Touch Controls -->
+    <div class="touch-controls">
+      <div class="d-pad">
+        <button id="btn-left" class="touch-btn" aria-label="Left">◀</button>
+        <button id="btn-right" class="touch-btn" aria-label="Right">▶</button>
+      </div>
+      <div class="action-pad">
+        <button id="btn-mute" class="touch-btn small-btn" aria-label="Mute">🔊</button>
+        <button id="btn-fire" class="touch-btn fire-btn" aria-label="Fire">FIRE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('ServiceWorker registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
